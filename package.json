@@ -1,0 +1,39 @@
+{
+    "name": "aios",
+    "version": "0.1.0",
+    "description": "Local AI Runtime - Turn web AI assistants into secure local agents",
+    "type": "module",
+    "main": "dist/runtime/index.js",
+    "scripts": {
+        "clean": "shx rm -rf dist && shx rm -f src/adapters/**/*.js src/adapters/**/*.d.ts src/adapters/**/*.js.map src/shared/types.js src/shared/types.d.ts src/shared/types.js.map src/shared/contracts.js src/shared/contracts.d.ts src/shared/contracts.js.map src/tools/*.js src/tools/*.d.ts src/tools/*.js.map",
+        "build:runtime": "tsc -p src/runtime/tsconfig.json",
+        "build:extension": "tsc -p src/extension/tsconfig.json && shx mkdir -p dist/extension/popup dist/extension/icons && shx cp src/extension/manifest.json dist/extension/ && shx cp src/extension/popup/popup.html dist/extension/popup/ && shx cp src/extension/popup/popup.css dist/extension/popup/ && shx cp src/extension/icons/* dist/extension/icons/ && shx cp -r dist/extension/src/shared dist/extension/shared && shx cp -r dist/extension/src/adapters dist/extension/adapters && shx mv dist/extension/src/extension/background/background.js dist/extension/background.js && shx mv dist/extension/src/extension/content/content.js dist/extension/content.js && shx mv dist/extension/src/extension/popup/popup.js dist/extension/popup/popup.js && esbuild src/extension/content/content.ts --bundle --format=iife --outfile=dist/extension/content.js --log-level=warning && node -e \"const fs=require('fs');['dist/extension/background.js','dist/extension/popup/popup.js'].forEach(f=>{let c=fs.readFileSync(f,'utf8');c=c.replace(/\\.\\.\\/\\.\\.\\/shared\\/types\\.js/g,'./shared/types.js');c=c.replace(/\\.\\.\\/\\.\\.\\/adapters\\/base\\/adapter\\.js/g,'./adapters/base/adapter.js');c=c.replace(/\\.\\.\\/\\.\\.\\/adapters\\/chatgpt\\/adapter\\.js/g,'./adapters/chatgpt/adapter.js');c=c.replace(/\\.\\.\\/\\.\\.\\/adapters\\/claude\\/adapter\\.js/g,'./adapters/claude/adapter.js');fs.writeFileSync(f,c)});\"",
+        "build": "npm run clean && npm run build:runtime && npm run build:extension",
+        "start": "node dist/runtime/index.js",
+        "dev": "tsx watch src/runtime/index.ts",
+        "test": "vitest",
+        "lint": "tsc --noEmit",
+        "check:types": "tsc --noEmit",
+        "check:unused": "knip",
+        "check:all": "npm run check:types && npm run check:unused"
+    },
+    "dependencies": {
+        "better-sqlite3": "^12.11.1",
+        "glob": "^11.0.0",
+        "ws": "^8.18.0",
+        "zod": "^4.4.3"
+    },
+    "devDependencies": {
+        "@types/better-sqlite3": "^7.6.11",
+        "@types/chrome": "^0.0.268",
+        "@types/glob": "^8.1.0",
+        "@types/node": "^22.20.1",
+        "@types/ws": "^8.5.12",
+        "@vitest/coverage-v8": "^2.1.9",
+        "esbuild": "^0.28.1",
+        "shx": "^0.3.4",
+        "tsx": "^4.19.2",
+        "typescript": "^5.6.2",
+        "vitest": "^2.1.0"
+    }
+}

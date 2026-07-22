@@ -1,0 +1,16 @@
+{
+    "entry": [
+        "src/extension/background/background.ts",
+        "src/extension/content/content.ts",
+        "src/extension/popup/popup.ts",
+        "src/runtime/runtime.ts",
+        "tools/**/*.ts"
+    ],
+    "project": [
+        "src/**/*.ts",
+        "tools/**/*.ts"
+    ],
+    "ignore": [
+        "**/*.d.ts"
+    ]
+}

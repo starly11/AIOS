@@ -1,0 +1,16 @@
+{
+    "extends": "../../tsconfig.json",
+    "compilerOptions": {
+        "outDir": "../../dist/runtime",
+        "rootDir": "../"
+    },
+    "include": [
+        "../runtime/**/*",
+        "../shared/**/*",
+        "../tools/**/*"
+    ],
+    "exclude": [
+        "node_modules",
+        "../../dist"
+    ]
+}

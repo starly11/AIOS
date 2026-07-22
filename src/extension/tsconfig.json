@@ -1,0 +1,26 @@
+{
+    "extends": "../../tsconfig.json",
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "ESNext",
+        "moduleResolution": "node",
+        "lib": [
+            "ES2022",
+            "DOM",
+            "DOM.Iterable"
+        ],
+        "outDir": "../../dist/extension",
+        "rootDir": "../..",
+        "baseUrl": ".",
+        "declaration": false
+    },
+    "include": [
+        "**/*",
+        "../adapters/**/*",
+        "../shared/**/*"
+    ],
+    "exclude": [
+        "node_modules",
+        "../../dist"
+    ]
+}
